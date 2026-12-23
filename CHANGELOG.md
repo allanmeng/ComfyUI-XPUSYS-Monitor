@@ -6,6 +6,17 @@
 
 ## English
 
+### v1.0.19 — 2026-12-23
+
+#### 🐛 Bug Fixes
+
+- **ComfyUI 0.50 startup warning `GET /xpusys/specs was called without the /api prefix`**: ComfyUI 0.50 (#18465) now logs a one-time deprecation warning per route when an API route is called without the `/api` prefix. Routes have been served at both paths since #3779 (June 2024); nothing is removed yet, but the unprefixed form is on its way out.
+  - `initSpecs()` in `web/xpu_monitor.js` was the only call site using a bare `fetch("/xpusys/specs")`. The other four requests (`stats`, `devices`, `select`, `model_sizes`) already go through `api.fetchApi`, which attaches `api_base` (`/api` by default).
+  - Fix: `initSpecs()` now uses `api.fetchApi("/xpusys/specs")`. The warning is gone, and the request also respects a non-default `api_base` behind a sub-path reverse proxy.
+  - Backend unchanged: all five routes stay registered on `server.routes` and are reachable at `/api/xpusys/*` (both paths verified HTTP 200 on 0.50). No functional change to telemetry.
+
+---
+
 ### v1.0.18 — 2026-11-04
 
 #### ✨ Linux support for the Intel provider
@@ -415,6 +426,17 @@ Low-end consumer cards (A310, A370M, A350M) and the embedded E-series are exclud
 ---
 
 ## 中文
+
+### v1.0.19 — 2026-12-23
+
+#### 🐛 问题修复
+
+- **ComfyUI 0.50 启动警告 `GET /xpusys/specs was called without the /api prefix`**：ComfyUI 0.50（#18465）对每个未带 `/api` 前缀访问的 API 路由记录一次弃用警告。路由自 2024-06（#3779）起同时注册两个路径，目前尚未删除任何东西，但无前缀形式已被列为弃用。
+  - `web/xpu_monitor.js` 的 `initSpecs()` 是唯一直接 `fetch("/xpusys/specs")` 的调用点；另外四个请求（`stats`、`devices`、`select`、`model_sizes`）本就走 `api.fetchApi`，会自动带上 `api_base`（默认 `/api`）。
+  - 修复：`initSpecs()` 改用 `api.fetchApi("/xpusys/specs")`。警告消失，反向代理子路径部署下的非默认 `api_base` 也能正确遵循。
+  - 后端未改动：五个路由仍注册在 `server.routes`，`/api/xpusys/*` 均可访问（0.50 上两条路径实测 HTTP 200）。遥测功能无变化。
+
+---
 
 ### v1.0.18 — 2026-11-04
 

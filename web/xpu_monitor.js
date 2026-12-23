@@ -14,7 +14,7 @@ import { api } from "../../scripts/api.js";
 // ---------------------------------------------------------------------------
 
 const NS      = "XPUSYS_Mon";
-const VERSION = "1.0.18";
+const VERSION = "1.0.19";
 const GITHUB  = "https://github.com/allanmeng/ComfyUI-XPUSYS-Monitor";
 const S = {
   lang:          `${NS}.Language`,
@@ -918,7 +918,7 @@ const FORMAT_KEYS  = ["fp32","fp16","bf16","fp8","fp4","int8","int4"];
 const FORMAT_UNITS = ["TFLOPS","TFLOPS","TFLOPS","TFLOPS","TOPS","TOPS","TOPS"];
 
 function initSpecs() {
-  fetch("/xpusys/specs")
+  api.fetchApi("/xpusys/specs")
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(data => {
       GPU_SPECS   = data.cards   || {};
